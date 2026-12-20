@@ -6,7 +6,7 @@ SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
 - **What breaks without it:** Standard flat BPE tokenizers waste vocabulary slots duplicating case, whitespace, and regular morphological variants of the same root while forcing neural weights to memorize dense linguistic, phonetic, and structural priors inside expensive GPU VRAM. Meanwhile, naive parallel factored heads leak mutual information (`+0.218 bpb`), and branchy per-token GPU KV masks run slower than tiled `Dense Uniform INT4` FlashDecoding.
 - **What it does:** Ships a standalone, lossless (`H(Z | X) = 0`, zero gauge collisions) **manifold-aware tokenizer** and empirical falsification log that separates **on-disk dense open-source linguistic priors (`0` GPU VRAM)** (`PanPhon`, `PHOIBLE`, `WikiPron`, `CMUdict`, `WOLD v4.2`, `Lexique 3.83`, `Unicode UCD`) from compact GPU representations via `either`/`or`/`nor` routing and a hard Cowan-4 (`<= 4`) partial cap (`p0` canonical root/anchor, `p1` signed boundary/case charge, `p2` 2D morphological spin, `p3` `1/3/5/12` span-scale lens), paired with a conditional `t > 0` micro-loop that fires only after `p0` lands in `or` mode.
-- **How to use it:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` (`4/4` tests), `python3 -B gutenbergs_manifold.py --run-smoke --out smoke_receipt.json`, and `sha256sum -c SHA256SUMS.txt` offline using Python 3 stdlib.
+- **How to use it:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` (`4/4` tests), `python3 -B gutenbergs_manifold.py --run-smoke --out smoke_receipt.json`, and `sha256sum -c SHA256SUMS.txt` (`12/12` files) offline using Python 3 stdlib.
 
 ### Architecture Taxonomy
 
@@ -19,8 +19,9 @@ SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
 All code, tests, evidence JSONs, and checksums run standalone with zero vendor lock-in:
 
-- **Standalone local verification:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` and `sha256sum -c SHA256SUMS.txt`.
+- **Standalone local verification:** Run `python3 -B -m unittest discover -s tests -p 'test_*.py' -v` and `sha256sum -c SHA256SUMS.txt` (`12` verified files; `13` tracked total including `SHA256SUMS.txt`).
 - **Optional local inference (`atlas-ingine`):** Surviving primitives that pass binary live-silicon kill gates are routed to [`Atlas3DSS/atlas-ingine`](https://github.com/Atlas3DSS/atlas-ingine) (`Dense Uniform INT4` FlashDecoding remains the default KV kernel; non-passing KV layouts are held out).
+- **Optional verification and omni-modal tools (`omni`):** Users evaluating the `O(1)` Verified-Ledger host coupling (`Section 1`) or modular authorization and decision primitives can inspect [`Atlas3DSS/atlas-verified-ledger`](https://github.com/Atlas3DSS/atlas-verified-ledger), [`Atlas3DSS/atlas-decision-966`](https://github.com/Atlas3DSS/atlas-decision-966), and [`Atlas3DSS/atlas-omni-wallet`](https://github.com/Atlas3DSS/atlas-omni-wallet); standalone and opt-in with zero forced workflow.
 - **Sister Repositories:** [`Atlas3DSS/monkey-fleas`](https://github.com/Atlas3DSS/monkey-fleas) (sub-MB Fleas, bit-exact 32-bit rANS packing, `Q16.32` error-feedback integer online adaptation, `O(1)` Verified-Ledger host coupling), [`Atlas3DSS/unlv-masters-thesis`](https://github.com/Atlas3DSS/unlv-masters-thesis), [`Atlas3DSS/atlas-stack-bench`](https://github.com/Atlas3DSS/atlas-stack-bench), and [`Atlas3DSS/atlas-anthro-bench`](https://github.com/Atlas3DSS/atlas-anthro-bench).
 
 ---
@@ -72,7 +73,7 @@ Bundled in [`evidence/PREREG_GUTENBERG_NANOGPT_124M_01.json`](evidence/PREREG_GU
 
 ## Stage 2 Measured Silicon Results (`PVFT-GUTENBERG-EITHER-FIX-WALLCLOCK-AND-SUBSPACE-KNOB-01`)
 
-Pre-registered in [`evidence/PREREG_GUTENBERG_EITHER_FIX_WALLCLOCK_SUBSPACE_KNOB_01.json`](evidence/PREREG_GUTENBERG_EITHER_FIX_WALLCLOCK_SUBSPACE_KNOB_01.json) (`sha256=5663b691`) and executed across `4` arms (`1`-epoch `240 MB` UTF-8 FineWeb-Edu stream, byte-keyed cosine LR, `pynvml` GPU Joules) on `NVIDIA RTX PRO 6000 Blackwell` (`2,399s`, bundled in [`evidence/pvft_gutenberg_either_fix_wallclock_knob_01_public.json`](evidence/pvft_gutenberg_either_fix_wallclock_knob_01_public.json)):
+Hypothesis summary bundled in [`evidence/PREREG_GUTENBERG_EITHER_FIX_WALLCLOCK_SUBSPACE_KNOB_01.json`](evidence/PREREG_GUTENBERG_EITHER_FIX_WALLCLOCK_SUBSPACE_KNOB_01.json) (`sha256=23e1790b`, `K1` to `K6`); executed on `NVIDIA RTX PRO 6000 Blackwell` (`2,399.1s`) under frozen silicon pre-registration `prereg_sha256=5663b691` (adding bonus gate `K7` across `4` arms on a `1`-epoch `240 MB` UTF-8 FineWeb-Edu stream with byte-keyed cosine LR and `pynvml` GPU Joules; public results bundled in [`evidence/pvft_gutenberg_either_fix_wallclock_knob_01_public.json`](evidence/pvft_gutenberg_either_fix_wallclock_knob_01_public.json), `sha256=cbf85c81`):
 
 | Arm (`1`-epoch `240 MB` UTF-8 stream) | Params | Train `s` / `kJ` | FineWeb `1 MB` BF16 `bpb` | Dense INT4 `bpb` | Dec 2026 OOD `bpb` | `B=1` `ms/UTF-8 B` | `CKA` (`prior` vs raw / eff) |
 |---|---:|---:|---:|---:|---:|---:|---:|
