@@ -1,0 +1,5 @@
+# Standalone verification and reference tokenizer use Python >=3.10 stdlib only.
+# Zero third-party runtime packages are required.
+#
+# Optional packaging build dependency (for wheel or editable install):
+# setuptools>=68.0,<80.0

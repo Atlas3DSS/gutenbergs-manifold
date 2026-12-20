@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0,<80.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gutenbergs-manifold"
+version = "0.1.0"
+description = "Lossless, gauge-free manifold-aware tokenizer reference implementation and empirical falsification archive."
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Atlas 3D Support Solutions (Atlas3DSS)"},
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Atlas3DSS/gutenbergs-manifold"
+
+[project.scripts]
+gutenbergs-manifold = "gutenbergs_manifold:main"
+
+[tool.setuptools]
+py-modules = ["gutenbergs_manifold"]
