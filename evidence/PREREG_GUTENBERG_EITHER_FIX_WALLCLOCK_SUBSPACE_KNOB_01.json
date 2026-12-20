@@ -1,0 +1,32 @@
+{
+  "schema_version": "atlas_prereg_hypothesis/v1",
+  "study_id": "PVFT-GUTENBERG-EITHER-FIX-WALLCLOCK-AND-SUBSPACE-KNOB-01",
+  "date_utc": "2026-12-20",
+  "status": "PRE_REGISTERED_UNRUN",
+  "certifies_zero_unknowns": false,
+  "parent_runs": [
+    "PVFT-MANIFOLD-TOKENIZER-4SWITCH-02",
+    "PVFT-GUTENBERG-NANOGPT-124M-01"
+  ],
+  "scope": "Fix chunk-isolated either_bpe nor=18.1% regression, test equal-wallclock bpb(s, J) across 50K vs 8K/16K + 8x8 Pixel-Glyph DCT on a single-epoch >500 MB FineWeb-Edu stream, enforce arXiv:2612.15100 static/dynamic dictionary separation, and test Subpart-Factorized Grassmannian Subspace Fusion for reverse-manifold authorship (live manifold thesaurus, rare-word intersection, neologism breakage probe, and next-concept/phrase/word steering).",
+  "prior_art_constraints": [
+    "Fredman, Komlos, Szemeredi (1984): deterministic O(1) lookup in O(N) words for static dictionaries (static frozen p0/prior tables).",
+    "Yingchareonthawornchai & Zuzic (Dec 2026, arXiv:2612.15100, Lean-verified): deterministic O(1) dynamic dictionaries in O(N) words are impossible for intermediate key lengths (O(1) lookup forces polynomial deterministic insert; Omega(N log log log N) amortized). Dynamic online OOD/Flea inserts MUST use seed-pinned randomized hashing (replay-deterministic given logged PRNG seed) or short-key <= log N + O(log log N) indexing with offline static rebuild.",
+    "Mikolov et al. (2013): 1D point-vector addition fails under polysemy and manifold curvature; subspace fusion tests Grassmannian S_A cap S_B and S_null^perp instead of naive vector averaging."
+  ],
+  "arms": [
+    "flat_bpe_50k_baseline",
+    "gutenberg_50k_fixed_either",
+    "gutenberg_16k_fixed_either_pixel_dct",
+    "gutenberg_8k_fixed_either_pixel_dct",
+    "gutenberg_8k_random_orthogonal_prior_control"
+  ],
+  "kill_gates": {
+    "K1_either_fix_compression": "On FineWeb-Edu held-out prose and Dec 2026 OOD, fixed cross-chunk either_bpe MUST achieve nor_byte_frac <= 0.02 and B/tok >= 0.98 * flat_bpe_50k (fixing the 18.1% nor FLOP in 124M-01) while keeping H(Z|X) = 0 with 0 round-trip collisions.",
+    "K2_equal_wallclock_and_joules": "Under byte-keyed cosine LR on a 1-epoch >500 MB FineWeb-Edu stream (zero multi-epoch overfit), winning Gutenberg arm MUST beat Flat 50K on FineWeb-Edu AND Dec 2026 OOD at matched wall-clock seconds AND matched GPU Joules, with B=1 ms/UTF-8-byte <= 1.05x Flat 50K.",
+    "K3_pixel_dct_vs_random_and_cka": "8x8 glyph-pixel DCT + linguistic prior MUST beat permuted/random orthogonal prior by > 0.005 bpb on OOD/multilingual/code splits, hold two-font CJK/Arabic/long-span 8x8 DCT collision < 1%, and retain step-2000 prior-embedding CKA >= 0.20 on unseen scripts.",
+    "K4_packed_cruise_calibration": "If CRUISE skipping is enabled, packed skips MUST cut wall-clock s/byte >= 15% while keeping standalone Flea-off trunk within 0.05 bpb and 10% induction accuracy of dense 50K.",
+    "K5_subpart_grassmannian_thesaurus_and_knob": "On trained 124M checkpoints, subpart-factorized Grassmannian operations over S_root (x) S_phonetic(PanPhon) (x) S_etymology(WOLD) (x) S_morphology(charge*spin) (x) S_glyph MUST: (a) achieve >= 95% exact morphological/phonetic subpart toggle fidelity on the H(Z|X)=0 Flat Map, (b) beat 1D vector addition on polysemous S_A cap S_B lexical retrieval and S_null^perp negative-attribute exclusion without invalid UTF-8 tokens, and (c) expose empty-pocket lexical gaps with measurable next-concept/phrase/word entropy shift vs Flat BPE.",
+    "K6_dynamic_dictionary_randomness_compliance": "Static p0/prior lookup MUST stay deterministic O(1) over <= 16-bit keys; any dynamic online OOD/Flea dictionary over intermediate-length keys MUST use logged-seed randomized hashing (or deferred static rebuild) and pass adversarial-collision O(1) timing parity."
+  }
+}

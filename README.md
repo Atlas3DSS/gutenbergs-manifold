@@ -70,6 +70,17 @@ Bundled in [`evidence/PREREG_GUTENBERG_NANOGPT_124M_01.json`](evidence/PREREG_GU
 
 ---
 
+## Pre-Registered Next Stage (`PVFT-GUTENBERG-EITHER-FIX-WALLCLOCK-AND-SUBSPACE-KNOB-01`)
+
+Locked in [`evidence/PREREG_GUTENBERG_EITHER_FIX_WALLCLOCK_SUBSPACE_KNOB_01.json`](evidence/PREREG_GUTENBERG_EITHER_FIX_WALLCLOCK_SUBSPACE_KNOB_01.json) (`status: PRE_REGISTERED_UNRUN`, `S=0` until measured on silicon):
+
+1. **Cross-Chunk `either_bpe` Fix (`K1`):** Allow cross-chunk punctuation/space BPE merges so `nor_byte_frac <= 0.02` and `B/tok >= 0.98 * Flat 50K` with `0` `H(Z|X)=0` collisions.
+2. **Equal-Wallclock & Equal-Joule `bpb(s, J)` (`K2`, `K3`, `K4`):** Single-epoch `>500 MB` FineWeb-Edu stream (byte-keyed cosine LR, eliminating late-epoch overfit) comparing `Flat 50K`, `Gutenberg 50K`, and `Gutenberg 8K/16K + 8x8 Pixel-Glyph DCT` vs random orthogonal prior controls (hard gates: `>0.005 bpb` real vs permuted DCT, two-font CJK/Arabic `<1%` collision, step-2000 `CKA >= 0.20` on unseen scripts, packed-CRUISE `>=15% s/B` cut with intact calibration/induction).
+3. **Subpart-Factorized Grassmannian Subspace Fusion & Live Manifold Thesaurus (`K5`):** Test reverse-manifold text authorship over `S_root (x) S_phonetic(PanPhon) (x) S_etymology(WOLD) (x) S_morphology(charge*spin) (x) S_glyph` using Grassmannian intersection (`S_A cap S_B`), span (`S_A (+) S_B`), and destructive orthogonal complement (`S_null^perp`) projected onto the exact `H(Z|X)=0` Flat Map for rare-word discovery, empty-pocket neologism/breakage probing, and next-concept/phrase/word steering.
+4. **Static vs Dynamic Dictionary & Async RL Constraints (`K6`):** Per Yingchareonthawornchai & Zuzic (Dec 2026, `arXiv:2612.15100`, Lean-verified), deterministic `O(1)` lookup in `O(N)` words holds for static frozen tables (FKS 1984) and `<= log N + O(log log N)` short keys, whereas dynamic online intermediate-key inserts require seed-pinned randomized hashing (replay-deterministic given logged PRNG seed) or offline static rebuilds. Downstream async RL rollouts across heterogeneous quantized kernels adopt unclipped KL-regularized importance sampling (`REINFORCE-K`, Hu et al., Dec 2026, `arXiv:2612.27713`).
+
+---
+
 ## Quickstart & Verification
 
 ```bash
