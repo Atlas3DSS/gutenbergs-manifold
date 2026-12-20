@@ -70,14 +70,25 @@ Bundled in [`evidence/PREREG_GUTENBERG_NANOGPT_124M_01.json`](evidence/PREREG_GU
 
 ---
 
-## Pre-Registered Next Stage (`PVFT-GUTENBERG-EITHER-FIX-WALLCLOCK-AND-SUBSPACE-KNOB-01`)
+## Stage 2 Measured Silicon Results (`PVFT-GUTENBERG-EITHER-FIX-WALLCLOCK-AND-SUBSPACE-KNOB-01`)
 
-Locked in [`evidence/PREREG_GUTENBERG_EITHER_FIX_WALLCLOCK_SUBSPACE_KNOB_01.json`](evidence/PREREG_GUTENBERG_EITHER_FIX_WALLCLOCK_SUBSPACE_KNOB_01.json) (`status: PRE_REGISTERED_UNRUN`, `S=0` until measured on silicon):
+Pre-registered in [`evidence/PREREG_GUTENBERG_EITHER_FIX_WALLCLOCK_SUBSPACE_KNOB_01.json`](evidence/PREREG_GUTENBERG_EITHER_FIX_WALLCLOCK_SUBSPACE_KNOB_01.json) (`sha256=5663b691`) and executed across `4` arms (`1`-epoch `240 MB` UTF-8 FineWeb-Edu stream, byte-keyed cosine LR, `pynvml` GPU Joules) on `NVIDIA RTX PRO 6000 Blackwell` (`2,399s`, bundled in [`evidence/pvft_gutenberg_either_fix_wallclock_knob_01_public.json`](evidence/pvft_gutenberg_either_fix_wallclock_knob_01_public.json)):
 
-1. **Cross-Chunk `either_bpe` Fix (`K1`):** Allow cross-chunk punctuation/space BPE merges so `nor_byte_frac <= 0.02` and `B/tok >= 0.98 * Flat 50K` with `0` `H(Z|X)=0` collisions.
-2. **Equal-Wallclock & Equal-Joule `bpb(s, J)` (`K2`, `K3`, `K4`):** Single-epoch `>500 MB` FineWeb-Edu stream (byte-keyed cosine LR, eliminating late-epoch overfit) comparing `Flat 50K`, `Gutenberg 50K`, and `Gutenberg 8K/16K + 8x8 Pixel-Glyph DCT` vs random orthogonal prior controls (hard gates: `>0.005 bpb` real vs permuted DCT, two-font CJK/Arabic `<1%` collision, step-2000 `CKA >= 0.20` on unseen scripts, packed-CRUISE `>=15% s/B` cut with intact calibration/induction).
-3. **Subpart-Factorized Grassmannian Subspace Fusion & Live Manifold Thesaurus (`K5`):** Test reverse-manifold text authorship over `S_root (x) S_phonetic(PanPhon) (x) S_etymology(WOLD) (x) S_morphology(charge*spin) (x) S_glyph` using Grassmannian intersection (`S_A cap S_B`), span (`S_A (+) S_B`), and destructive orthogonal complement (`S_null^perp`) projected onto the exact `H(Z|X)=0` Flat Map for rare-word discovery, empty-pocket neologism/breakage probing, and next-concept/phrase/word steering.
-4. **Static vs Dynamic Dictionary & Async RL Constraints (`K6`):** Per Yingchareonthawornchai & Zuzic (Dec 2026, `arXiv:2612.15100`, Lean-verified), deterministic `O(1)` lookup in `O(N)` words holds for static frozen tables (FKS 1984) and `<= log N + O(log log N)` short keys, whereas dynamic online intermediate-key inserts require seed-pinned randomized hashing (replay-deterministic given logged PRNG seed) or offline static rebuilds. Downstream async RL rollouts across heterogeneous quantized kernels adopt unclipped KL-regularized importance sampling (`REINFORCE-K`, Hu et al., Dec 2026, `arXiv:2612.27713`).
+| Arm (`1`-epoch `240 MB` UTF-8 stream) | Params | Train `s` / `kJ` | FineWeb `1 MB` BF16 `bpb` | Dense INT4 `bpb` | Dec 2026 OOD `bpb` | `B=1` `ms/UTF-8 B` | `CKA` (`prior` vs raw / eff) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `flat_bpe_50k_baseline` | `123.6M` | `411.9s / 204.2 kJ` | `1.30558` | `1.30736` | `2.69647` | **`1.5023`** | n/a |
+| `gutenberg_50k_fixed` | `124.0M` | `474.6s / 235.6 kJ` | `1.26991` | `1.27273` | `2.79284` | `2.0402` | `0.0595 / 0.9112` |
+| `gutenberg_16k_pixel_dct` | **`98.0M` (`-20.7%`)** | `429.4s / 212.3 kJ` | **`1.25960`** (`-0.0460`) | `1.26286` | **`2.64197`** (`-0.0545`) | `2.1301` | `0.1120 / 0.9710` |
+| `gutenberg_16k_random_prior` | **`98.0M` (`-20.7%`)** | `426.9s / 211.1 kJ` | `1.26039` (`-0.0452`) | **`1.26242`** | `2.67911` (`-0.0174`) | `2.0165` | `0.0523 / 0.7291` |
+
+**Strict Binary Kill-Gate Verdicts (`2/7` strict PASS, `5/7` FLOP, honest splits reported):**
+- **`K1` (`either_bpe` fix): `FLOP`** (`nor` fell `4.9x` from `18.10% -> 3.72%`, `0/0` bijection/gauge collisions, Dec 2026 compression beat Flat `+11.6%` at `2.627` vs `2.354 B/tok`, but FineWeb `5.302 B/tok = 0.888x` missed `>= 0.98x` and `nor <= 2%`).
+- **`K2` (equal wall-clock/Joules + `B=1` latency): `FLOP`** (at matched `339s / 168 kJ`, `gutenberg_16k_pixel_dct` already reached `1.2795` vs Flat's final `1.2999` at `411s / 204 kJ` and beat Flat on BOTH FineWeb `-0.0460 bpb` and Dec 2026 `-0.0545 bpb` with `20.7%` fewer params, **but** unfused multi-head `B=1` decode lost `1.42x` per byte: `2.130` vs `1.502 ms/UTF-8 B`).
+- **`K3` (2-font `8x8` DCT + `CKA`): `FLOP`** (Pixel-DCT beat Random by `-0.03714 bpb` on Dec 2026 OOD, **but** `8x8` glyph DCT failed the two-font audit with `13.25%` within-font collisions, `89.16%` cross-font mismatch, and `19.28%` cross-script collisions, and raw token embeddings rotated away to `CKA = 0.112 < 0.20` while `effective_emb` stayed `0.971` pinned to the frozen step-0 prior).
+- **`K4` (`CRUISE` + induction): `FLOP`** (`cruise_top1_acc = 91.19%`, `bigram_copy_induction = 27.65%`, **but** `H <= 1 bit` skip fraction was `3.72% < 15%` at `124M / 1`-epoch scale).
+- **`K5` (`Subpart Grassmannian & Knob`): `PASS` in script, REPORTED AS SPLIT (`S=0`)** (`morph_toggle_fidelity = 1.000` across `24,000/24,000` toggles, `0` invalid UTF-8, `0` null leaks, live next-word entropy knob `-0.4843 bits` (`10.1165 -> 9.6322`), empty-pocket gap `0.1531`, **but `0/6` semantic target hits in top-25 for both Grassmannian and 1D vectors at `124M / 240 MB` scale**).
+- **`K6` (`arXiv:2612.15100` Static vs Salted Dynamic `O(1)`): `PASS`** (static `<=16`-bit lookup `0.1315 us`; unseeded deterministic collapsed `232x` under crafted collisions to `p99 = 1014` probes; logged-seed Blake2b salted dynamic `O(1)` held `p99 = 7.0`, `0.872 us`, `1.000x` adversarial/random parity, bit-exact replay given seed).
+- **`K7` (`vec4` `5 -> <=4` Lossless Spec-Decode): `FLOP` (split finding)** (vanilla lossless `Leviathan 2023` `vec4` tree gave real acceptance lift at `TV <= 4.14e-7`: FineWeb `2.78% -> 4.68%` (`+68.5%` rel), Dec 2026 `47.14% -> 55.76%` (`+18.3%` rel, `1.558 tok/pass`); **heuristic `5 -> 4` nogood draft pruning HURT** `-0.60 pp` on FineWeb and `-32.92 pp` on Dec 2026 (`55.76% -> 22.85%`) and is killed).
 
 ---
 
