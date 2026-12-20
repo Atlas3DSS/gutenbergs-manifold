@@ -1,0 +1,165 @@
+{
+  "schema_version": "pvft-gutenberg-nanogpt-124m-results/v1",
+  "study_id": "PVFT-GUTENBERG-NANOGPT-124M-01",
+  "prereg_sha256": "3b77835dec9ead7f092603197952359a6c886f7e752b77dc23f0416ad8ef8f6d",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "elapsed_s": 1995.86,
+  "verdicts": {
+    "G1_BIJECTION_AND_50K_COMPRESSION": "FLOP",
+    "G2_124M_FINEWEB_PROSE_BPB_AND_2PART_MDL": "PASS",
+    "G3_124M_OOD_DEC2026_GENERALIZATION": "FLOP",
+    "G4_CONDITIONAL_T_GT_0_B1_BYTE_SPEED": "FLOP",
+    "G5_REAL_UINT8_INT4_KV_ROBUSTNESS": "PASS"
+  },
+  "bijection_and_gauge_audit": {
+    "flat_mismatches": 0,
+    "manifold_mismatches": 0,
+    "gauge_collisions_H_Z_given_X": 0
+  },
+  "tokenizer_50k_metrics": {
+    "flat_vocab": 50257,
+    "flat_bpt_fineweb": 5.9706,
+    "flat_bpt_dec2026": 2.3917,
+    "flat_dict_lzma_bytes": 173584,
+    "gutenberg_p0_vocab": 50257,
+    "gutenberg_bpt_fineweb": 4.7388,
+    "gutenberg_bpt_dec2026": 2.6923,
+    "bpt_ratio_fineweb": 0.7937,
+    "gutenberg_dict_lzma_bytes": 162684,
+    "gutenberg_prior_table_lzma_bytes": 196580,
+    "gutenberg_or_pct_fineweb": 65.73,
+    "gutenberg_either_pct_fineweb": 16.16,
+    "gutenberg_nor_pct_fineweb": 18.101
+  },
+  "training_124m": {
+    "steps": 2000,
+    "tokens_per_step": 32768,
+    "total_tokens_per_twin": 65536000,
+    "flat_params": 123554304,
+    "gutenberg_params": 123913400,
+    "flat_train_s": 671.76,
+    "gutenberg_train_s": 679.41,
+    "flat_curve": [
+      {
+        "step": 500,
+        "tokens_seen": 16384000,
+        "est_utf8_bytes_seen": 97823101,
+        "wall_s": 165.1,
+        "train_loss": 5.9961,
+        "fineweb_sub_bpb": 1.48935,
+        "dec2026_bpb": 3.10043
+      },
+      {
+        "step": 1000,
+        "tokens_seen": 32768000,
+        "est_utf8_bytes_seen": 195646203,
+        "wall_s": 332.4,
+        "train_loss": 5.3088,
+        "fineweb_sub_bpb": 1.35501,
+        "dec2026_bpb": 2.88796
+      },
+      {
+        "step": 1500,
+        "tokens_seen": 49152000,
+        "est_utf8_bytes_seen": 293469304,
+        "wall_s": 504.2,
+        "train_loss": 4.8471,
+        "fineweb_sub_bpb": 1.29559,
+        "dec2026_bpb": 2.74938
+      },
+      {
+        "step": 2000,
+        "tokens_seen": 65536000,
+        "est_utf8_bytes_seen": 391292406,
+        "wall_s": 671.8,
+        "train_loss": 4.7494,
+        "fineweb_sub_bpb": 1.27782,
+        "dec2026_bpb": 2.73517
+      }
+    ],
+    "gutenberg_curve": [
+      {
+        "step": 500,
+        "tokens_seen": 16384000,
+        "est_utf8_bytes_seen": 77639722,
+        "wall_s": 169.4,
+        "train_loss": 4.753,
+        "fineweb_sub_bpb": 1.41827,
+        "t_gt_0_par_leak_bpb": 0.00033,
+        "dec2026_bpb": 3.45555
+      },
+      {
+        "step": 1000,
+        "tokens_seen": 32768000,
+        "est_utf8_bytes_seen": 155279444,
+        "wall_s": 338.6,
+        "train_loss": 3.9922,
+        "fineweb_sub_bpb": 1.27546,
+        "t_gt_0_par_leak_bpb": 0.00024,
+        "dec2026_bpb": 2.91913
+      },
+      {
+        "step": 1500,
+        "tokens_seen": 49152000,
+        "est_utf8_bytes_seen": 232919166,
+        "wall_s": 509.4,
+        "train_loss": 3.8129,
+        "fineweb_sub_bpb": 1.21532,
+        "t_gt_0_par_leak_bpb": 0.00016,
+        "dec2026_bpb": 2.73965
+      },
+      {
+        "step": 2000,
+        "tokens_seen": 65536000,
+        "est_utf8_bytes_seen": 310558888,
+        "wall_s": 679.4,
+        "train_loss": 3.8121,
+        "fineweb_sub_bpb": 1.19409,
+        "t_gt_0_par_leak_bpb": 0.00016,
+        "dec2026_bpb": 2.77312
+      }
+    ]
+  },
+  "eval_bpb_and_mdl": {
+    "flat_fineweb_bf16_bpb": 1.29305,
+    "flat_fineweb_dense_int4_bpb": 1.2956,
+    "flat_dec2026_bf16_bpb": 2.73517,
+    "flat_dec2026_dense_int4_bpb": 2.74276,
+    "flat_2part_rent_bytes": 46969776,
+    "flat_fineweb_2part_1gb_bpb": 1.66881,
+    "gutenberg_fineweb_bf16_bpb": 1.21338,
+    "gutenberg_fineweb_t_gt_0_par_bpb": 1.21355,
+    "gutenberg_t_gt_0_mi_leak_bpb": 0.00017,
+    "gutenberg_fineweb_dense_int4_bpb": 1.2166,
+    "gutenberg_int4_quant_drop_bpb": 0.00322,
+    "gutenberg_dec2026_bf16_bpb": 2.77312,
+    "gutenberg_dec2026_t_gt_0_par_bpb": 2.77293,
+    "gutenberg_dec2026_dense_int4_bpb": 2.78924,
+    "gutenberg_2part_rent_bytes": 47291464,
+    "gutenberg_fineweb_2part_1gb_bpb": 1.59171,
+    "delta_fineweb_bf16_bpb": -0.07967,
+    "delta_dec2026_bf16_bpb": 0.03796,
+    "delta_fineweb_int4_bpb": -0.079
+  },
+  "b1_decode_latency": {
+    "flat_ms_per_tok": 9.2499,
+    "flat_ms_per_utf8_byte": 1.54923,
+    "gutenberg_either_nor_ms_per_tok": 9.4964,
+    "gutenberg_or_micro_ms_per_tok": 9.7711,
+    "gutenberg_expected_ms_per_tok": 9.677,
+    "gutenberg_expected_ms_per_utf8_byte": 2.04209,
+    "b1_ms_per_utf8_byte_ratio": 1.3181
+  },
+  "raw_greedy_prose_samples": [
+    {
+      "prompt": "In modern physics, the relationship between symmetry and conservation laws is",
+      "flat_124m": "In modern physics, the relationship between symmetry and conservation laws is theoretically unstable. In modern physics the symmetry of the symmetry is explained by symmetry. The symmetry of the symmetry is explained by symmetry which forms a symmetry which forms a symmetry which forms a symmet",
+      "gutenberg_124m": "In modern physics, the relationship between symmetry and conservation laws is a complex and complex phenomenon.\nThe relationship between symmetry and conservation law is a complex phenomenon, and it is a complex phenomenon. The relationship between symmetry and conservation law is a complex"
+    },
+    {
+      "prompt": "During the nineteenth century, advances in printing and literacy transformed how",
+      "flat_124m": "During the nineteenth century, advances in printing and literacy transformed how technology became increasingly popular in the nineteenth century. In 1884 the introduction of printing technique became popular in the nineteenth century. In 1884 the introduction of printing technique became popular in the nineteenth century. In 1884 the introduction of printing techniqu",
+      "gutenberg_124m": "During the nineteenth century, advances in printing and literacy transformed how the United States was able to use the Internet.\nThe rise of the Internet in the early nineteenth century was a result of the rise of the Internet in the early nineteenth century. The rise of"
+    }
+  ]
+}
