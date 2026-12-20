@@ -1,0 +1,59 @@
+{
+  "schema_version": "pvft-manifold-tokenizer-4switch-prereg/v2",
+  "study_id": "PVFT-MANIFOLD-TOKENIZER-4SWITCH-02",
+  "supersedes_v1_flop": "PVFT-MANIFOLD-TOKENIZER-4SWITCH-01 (job-1219202056-74d7e0, 0/4 PASS; popped pure parallel MI leak +0.218 bpb, branchy inner-loop Triton mask 0.73x slower than Dense INT4, v1 nor=54.4% raw-byte fallback, needle >512-tok overflow, and 3-tok VL byte-length confound)",
+  "created_utc": "2026-12-20T04:26:00Z",
+  "prior_stance": "S=0 (assume invalid until falsified on live silicon; strict binary PASS/FLOP gates locked before execution; real uint8 bit-packed INT4 KV and tiled BLOCK_T=64 Triton FlashDecoding kernels)",
+  "seed": 20261220,
+  "oss_linguistic_disk_priors_sha256": {
+    "wold_v42_forms_csv": "2a7e5f5bd981063758a018fa5b264d3e8ac63cf3768f38c56e6b18942a59a6c7",
+    "panphon_ipa_all_csv": "bb21483e005e5031fafad64af0ca8a7ae7c054d0a186e6cc4b9945ce57c148d8",
+    "cmudict_dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "lexique383_fra_tsv": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+    "wikipron_eng_latn_us_broad_tsv": "f304b8f0565466e8abfe4c04a30d99421e1590d2aa17c4a08ebfa5942c587e75",
+    "unicode_ucd": "python_stdlib_unicodedata"
+  },
+  "corpora_sha256": {
+    "enwik8": "2b49720ec4d78c3c9fabaee6e4179a5e997302b3a70029f30f2d582218c024a8",
+    "uncheatable_eval_dec2026_v1_jsonl": "3dbd7d9d360e9bc47f0c2af1a4f83e12b5ba47ea81352a535a4ece8a0f0da288"
+  },
+  "equal_flop_twin_protocol": {
+    "architecture": "6L Transformer, d_model=256, n_heads=4, d_head=64 (32 RoPE (2i,2i+1) pairs = 4 contiguous Cowan-4 bands of 8 pairs), ReLU^2 MLP (d_ff=1024), QK-norm, RMSNorm",
+    "vocab_p0_budget": 4096,
+    "manifold_v2_upgrade": "BPE-backed either/nor subword anchors (2048 slots) + 1792 canonical OSS linguistic 'or' roots (p1 charge x p2 2D spin) + 256 raw-byte 'nor' fallback; strictly 1-trunk-pass micro-chained output head",
+    "kv_real_bitpacking": "Real uint8 2xINT4 nibble bit-packing/unpacking inside RoPEBlock.forward AND tiled BLOCK_T=64 Blackwell Triton FlashDecoding kernels (Dense Uniform INT4 vs Branchless Compact Base+Overflow Plato's Lenses)",
+    "train_corpus_slice": "enwik8[0:12_000_000] + matched deterministic 20% synthetic in-context K=16 key->4digit associative recall curriculum (<=380 toks inside SEQ=512, 4 queries/doc, strictly disjoint KTR train vs KEV eval keys)",
+    "eval_slices": {
+      "enwik8_heldout": "enwik8[90_000_000:90_131_072] (131,072 raw UTF-8 bytes)",
+      "dec2026_postcutoff": "all 57 docs from uncheatable_eval_dec2026_v1.jsonl (67,898 raw UTF-8 bytes)",
+      "needle_k16": "4 real post-cutoff Dec 2026 prose haystacks (<=380 toks, strictly inside SEQ=512), 16 unique KEV key->4-digit needles/haystack, 8 queries/haystack (32 exact needle queries)",
+      "utf8_bijection_fuzz": "100,000 enwik8 bytes + all Dec 2026 docs + all 256 raw single bytes + invalid UTF-8 + multilingual UTF-8 + XML + needles"
+    },
+    "matched_budget": "2,500 AdamW steps, batch_size=32, seq_len=512, identical LR cosine schedule and seed on RTX PRO 6000 Blackwell",
+    "vl_host_symmetry": "Exact byte-window-matched (>=8 raw UTF-8 bytes) causal VL prefix lookup applied symmetrically to both twins (zero token-length confound)",
+    "kv_budget_bytes_per_head_tok": {
+      "bf16_100pct": 256.0,
+      "dense_int4_floor_25pct": 64.5,
+      "manifold_branchless_compact_max_incl_meta": 64.0
+    }
+  },
+  "binary_circuit_switches": {
+    "SW1_ONE_PASS_JOINT_AND_UTF8": {
+      "maps_observables": ["OB-00-01", "OB-01-02", "OB-10-01", "OB-11-02"],
+      "rule": "PASS iff (a) 100.0% lossless UTF-8 bijection (0 mismatches, H(Z|X)=0 zero gauge collisions), AND (b) 1-trunk-pass micro-chained B=1 decode ms/UTF-8-byte <= 1.05x FLAT_BPE_TWIN, AND (c) Manifold 1-trunk-pass held-out enwik8 bpb <= FLAT_BPE_TWIN bpb."
+    },
+    "SW2_ZERO_GAUGE_AND_ROPE_SPIN_RECALL": {
+      "maps_observables": ["OB-00-02", "OB-10-02"],
+      "rule": "PASS iff (a) 0 gauge collisions (H(Z|X)=0) AND 0 split RoPE (2i,2i+1) pairs, AND (b) BF16 reference recall >= 16/32 (0.50) on at least one twin (non-degeneracy lock), AND (c) Manifold real uint8 bit-packed RoPE-paired partial KV (<=25% BF16 incl. 100% metadata) achieves K=16 exact recall >= FLAT_BPE_TWIN real uint8 Dense Uniform INT4 recall."
+    },
+    "SW3_NET_BYTE_RENT_AND_REAL_KERNEL_SPEED": {
+      "maps_observables": ["OB-00-03", "OB-01-01", "OB-10-03", "OB-11-01"],
+      "rule": "PASS iff counting 100% of overflow indices and scales: (a) Manifold net KV bytes/head/tok <= 64.0 B (<=25.0% of BF16), AND (b) Real BLOCK_T=64 tiled Blackwell Triton decode throughput (ctx=2048, B=1 and B=16) is >= 1.00x Dense Uniform INT4 tok/s AND ms/UTF-8-byte <= 1.00x Dense INT4, AND (c) Held-out enwik8 bpb under real uint8 bit-packed partial KV <= FLAT_BPE_TWIN Dense INT4 bpb."
+    },
+    "SW4_EQUAL_FLOP_GROUND_UP_TWIN_PAYOFF": {
+      "maps_observables": ["OB-01-03", "OB-11-03"],
+      "rule": "PASS iff at strictly matched training steps/FLOPs (2,500 steps), MANIFOLD_CS_TWIN (real uint8 RoPE-paired partial KV <=25% + byte-matched >=8B O(1) VL Host + full 2-part tokenizer/prior/weight rent) strictly beats FLAT_BPE_TWIN (real uint8 Dense INT4 KV + byte-matched >=8B O(1) VL Host + full 2-part rent) on BOTH combined 2-part held-out UTF-8 bpb (enwik8 + Dec2026) AND K=16 multi-needle recall (recall >= FLAT Dense INT4, nondeg >= 16/32)."
+    }
+  },
+  "certifies_zero_unknowns": false
+}

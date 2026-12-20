@@ -1,0 +1,18 @@
+{
+  "schema_version": "gutenbergs-manifold-smoke/v1",
+  "checks": {
+    "lossless_utf8_bijection": true,
+    "zero_gauge_H_Z_given_X": true,
+    "cowan4_bounded_partials": true,
+    "or_morph_factoring_active": true,
+    "ucd_disk_prior_valid": true
+  },
+  "all_passed": true,
+  "mismatches": 0,
+  "gauge_collisions": 0,
+  "cowan4_violations": 0,
+  "or_factored_tokens_in_smoke": 9,
+  "total_tokens_in_smoke": 387,
+  "elapsed_ms": 1.539,
+  "deterministic_sha256": "922619c85913a4d438edb74e8c83b616d0ecb55ad0471396d7e60c4b511c9cb6"
+}

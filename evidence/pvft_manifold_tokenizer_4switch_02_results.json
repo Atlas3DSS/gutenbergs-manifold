@@ -1,0 +1,141 @@
+{
+  "schema_version": "pvft-manifold-tokenizer-4switch-results/v2",
+  "study_id": "PVFT-MANIFOLD-TOKENIZER-4SWITCH-02",
+  "prereg_sha256": "7ad30574ca8e86b11c762bec4fa9fa125e32d8f0bcd351792c56349f76191f6f",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "elapsed_s": 143.68,
+  "verdicts": {
+    "SW1_ONE_PASS_JOINT_AND_UTF8": "FLOP",
+    "SW2_ZERO_GAUGE_AND_ROPE_SPIN_RECALL": "FLOP",
+    "SW3_NET_BYTE_RENT_AND_REAL_KERNEL_SPEED": "FLOP",
+    "SW4_EQUAL_FLOP_GROUND_UP_TWIN_PAYOFF": "FLOP"
+  },
+  "oss_linguistic_priors": {
+    "panphon_ipa_symbols": 5737,
+    "wikipron_words": 372647,
+    "cmudict_words": 117493,
+    "wold_words": 20957,
+    "lexique_words": 77804,
+    "union_known_words": 504752,
+    "load_s": 4.68
+  },
+  "bijection_and_gauge_audit": {
+    "flat_mismatches": 0,
+    "manifold_mismatches": 0,
+    "gauge_collisions_H_Z_given_X": 0,
+    "split_rope_pairs": 0
+  },
+  "tokenizer_metrics": {
+    "flat_bpe_vocab": 4096,
+    "flat_bytes_per_tok_enwik8": 3.4342,
+    "flat_dict_lzma_bytes": 11564,
+    "manifold_p0_vocab": 4096,
+    "manifold_bytes_per_tok_enwik8": 3.2281,
+    "manifold_dict_lzma_bytes": 11772,
+    "manifold_prior_table_lzma_bytes": 21692,
+    "manifold_or_pct": 33.04,
+    "manifold_either_pct": 47.43,
+    "manifold_nor_ood_pct": 19.53,
+    "manifold_overflow_bucketB_pct": 42.35
+  },
+  "equal_flop_training": {
+    "steps": 2500,
+    "batch_size": 32,
+    "seq_len": 512,
+    "flat_params": 5771264,
+    "manifold_params": 5842336,
+    "flat_train_s": 40.06,
+    "manifold_train_s": 49.66
+  },
+  "bpb_and_mdl_metrics": {
+    "flat_enwik8_bf16_bpb": 1.94856,
+    "flat_enwik8_dense_int4_bpb": 1.95488,
+    "flat_enwik8_int4_plus_byte_vl_bpb": 1.91901,
+    "flat_dec2026_bf16_bpb": 4.7053,
+    "flat_dec2026_dense_int4_bpb": 4.72047,
+    "flat_dec2026_int4_plus_byte_vl_bpb": 3.62591,
+    "flat_vl_alpha": 0.5,
+    "flat_vl_match_rate": 0.2878,
+    "flat_vl_hit_acc": 0.2734,
+    "flat_2part_rent_bytes": 2197430,
+    "flat_2part_rent_bpb_100m": 0.17579,
+    "flat_combined_2part_bpb": 2.94826,
+    "manifold_enwik8_bf16_bpb": 1.84348,
+    "manifold_enwik8_two_bucket_bpb": 1.84514,
+    "manifold_enwik8_two_bucket_plus_byte_vl_bpb": 1.81216,
+    "manifold_dec2026_bf16_bpb": 4.80774,
+    "manifold_dec2026_two_bucket_bpb": 4.83022,
+    "manifold_dec2026_two_bucket_plus_byte_vl_bpb": 3.64953,
+    "manifold_vl_alpha": 0.5,
+    "manifold_vl_match_rate": 0.2919,
+    "manifold_vl_hit_acc": 0.3403,
+    "manifold_2part_rent_bytes": 2246248,
+    "manifold_2part_rent_bpb_100m": 0.1797,
+    "manifold_combined_2part_bpb": 2.91055
+  },
+  "kv_and_needle_metrics": {
+    "bf16_bytes_per_head_tok": 256.0,
+    "dense_int4_bytes_per_head_tok": 64.5,
+    "manifold_net_kv_bytes_incl_meta": 55.2765,
+    "manifold_pct_of_bf16": 21.59,
+    "max_needle_prompt_toks_flat": 533,
+    "max_needle_prompt_toks_manifold": 511,
+    "flat_k16_needle_bf16_hits": 0,
+    "flat_k16_needle_int4_hits": 0,
+    "manifold_k16_needle_bf16_hits": 0,
+    "manifold_k16_needle_two_bucket_hits": 0,
+    "needle_total_queries": 32
+  },
+  "latency_and_triton_kernels": {
+    "b1_flat_ms_per_tok": 4.0092,
+    "b1_flat_ms_per_utf8_byte": 1.16746,
+    "b1_manifold_1pass_micro_ms_per_tok": 4.3791,
+    "b1_manifold_1pass_micro_ms_per_utf8_byte": 1.35654,
+    "b1_ms_per_utf8_byte_ratio": 1.162,
+    "triton_b1_kernel_ms_per_utf8_byte_ratio": 1.6586,
+    "triton_b16_kernel_ms_per_utf8_byte_ratio": 1.5465,
+    "triton_decode_bench": {
+      "T_CTX": 2048,
+      "BLOCK_T": 64,
+      "N_BASE": 1181,
+      "N_FULL": 867,
+      "kernel_parity_max_err": 0.0,
+      "B1_ctx2048": {
+        "dense_int4_ms": 0.0371,
+        "platos_two_bucket_ms": 0.05784,
+        "speedup_ratio_tok_s": 0.6414
+      },
+      "B16_ctx2048": {
+        "dense_int4_ms": 0.04045,
+        "platos_two_bucket_ms": 0.05881,
+        "speedup_ratio_tok_s": 0.6879
+      }
+    }
+  },
+  "switch_breakdown": {
+    "SW1": {
+      "utf8_ok": true,
+      "b1_byte_speed_le_1p05": false,
+      "enwik8_bf16_bpb_ok": true
+    },
+    "SW2": {
+      "zero_gauge": true,
+      "nondeg_bf16_ge_16": false,
+      "net_kv_le_64": true,
+      "recall_ge_flat_int4": true
+    },
+    "SW3": {
+      "net_kv_le_64": true,
+      "b1_tok_s_ge_1": false,
+      "b16_tok_s_ge_1": false,
+      "b1_byte_speed_ok": false,
+      "b16_byte_speed_ok": false,
+      "enwik8_bpb_le_flat_int4": true
+    },
+    "SW4": {
+      "comb_2part_strictly_better": true,
+      "recall_ge_flat_int4": true,
+      "nondeg": false
+    }
+  }
+}

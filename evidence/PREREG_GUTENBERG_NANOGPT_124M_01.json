@@ -1,0 +1,59 @@
+{
+  "schema_version": "pvft-gutenberg-nanogpt-124m-prereg/v1",
+  "study_id": "PVFT-GUTENBERG-NANOGPT-124M-01",
+  "created_utc": "2026-12-20T04:34:00Z",
+  "prior_stance": "S=0 (assume invalid until falsified on live 124M prose silicon; strict binary PASS/FLOP gates locked before execution)",
+  "seed": 20261220,
+  "fineweb_edu_source": {
+    "repo": "karpathy/fineweb-edu-100b-shuffle",
+    "revision": "4c8f30d6756da75362432a4d5569e1b229263b71",
+    "train_shard": "shard_00000.parquet",
+    "train_shard_sha256": "6a3450ea745ee6b6830c09819c0f2c72682eba443022de595bcb50ceb3092c22",
+    "eval_shard": "shard_00001.parquet",
+    "eval_shard_sha256": "30a72934cb85581f88c701fc4b6f389a7215d2af99ee1d3f65e1a99d16c06adf"
+  },
+  "ood_eval_source": {
+    "file": "uncheatable_eval_dec2026_v1.jsonl",
+    "sha256": "3dbd7d9d360e9bc47f0c2af1a4f83e12b5ba47ea81352a535a4ece8a0f0da288"
+  },
+  "oss_linguistic_disk_priors_sha256": {
+    "wold_v42_forms_csv": "2a7e5f5bd981063758a018fa5b264d3e8ac63cf3768f38c56e6b18942a59a6c7",
+    "panphon_ipa_all_csv": "bb21483e005e5031fafad64af0ca8a7ae7c054d0a186e6cc4b9945ce57c148d8",
+    "cmudict_dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22",
+    "lexique383_fra_tsv": "637ba37a767a66679c48371d673ece50cbf541b49a4e40e598963d4f3fbce52b",
+    "wikipron_eng_latn_us_broad_tsv": "f304b8f0565466e8abfe4c04a30d99421e1590d2aa17c4a08ebfa5942c587e75",
+    "unicode_ucd": "python_stdlib_unicodedata"
+  },
+  "modded_nanogpt_124m_protocol": {
+    "architecture": "12L Transformer, d_model=768, n_heads=6, d_head=128 (64 RoPE (2i,2i+1) pairs), ReLU^2 MLP (d_ff=3072), QK-norm, RMSNorm, weight-tied 50,257 vocab (~124M params)",
+    "optimizer": "Muon (5-step BF16 Newton-Schulz, lr=0.02, momentum=0.95 Nesterov) on 2D trunk weights + AdamW (lr=0.006, betas=(0.8, 0.95)) on embeddings/norms/micro-heads",
+    "matched_budget": "2,000 optimizer steps x 32,768 tokens/step (BS=16 x grad_accum=2 x SEQ=1024 = 65,536,000 tokens per twin) on RTX PRO 6000 Blackwell ($0 local)",
+    "tokenizer_pair": {
+      "baseline": "PLATOS_CRAYONS_BPE_50257 (lossless flat byte-level BPE, vocab=50,257 trained on 30MB FineWeb-Edu shard_00000)",
+      "candidate": "GUTENBERGS_MANIFOLD_50257 (256 raw-byte nor + 8,192 canonical OSS linguistic or roots x 6 charge x 24 spin + 41,809 BPE either subwords; H(Z|X)=0 bijection; frozen 32-dim on-disk OSS linguistic prior; conditional t>0 micro-loop firing ONLY on or tokens)"
+    },
+    "eval_slices": {
+      "fineweb_edu_heldout": "first 1,000,000 raw UTF-8 bytes of shard_00001.parquet (strictly unseen)",
+      "dec2026_postcutoff_ood": "all 57 docs of uncheatable_eval_dec2026_v1.jsonl (67,898 raw UTF-8 bytes)"
+    },
+    "t_gt_0_loop_measurement": "Measure exact conditional parallel MI leak AFTER root p0 is known: I(p1; p2 | h, p0) vs blind t==0 MI leak"
+  },
+  "binary_kill_gates": {
+    "G1_BIJECTION_AND_50K_COMPRESSION": {
+      "rule": "PASS iff (a) 0 UTF-8 bijection mismatches AND 0 gauge collisions (H(Z|X)=0), AND (b) GUTENBERGS_MANIFOLD_50257 achieves bytes/token >= 1.00x PLATOS_CRAYONS_BPE_50257 on held-out FineWeb-Edu AND nor single-byte rate <= 2.0%."
+    },
+    "G2_124M_FINEWEB_PROSE_BPB_AND_2PART_MDL": {
+      "rule": "PASS iff at matched 2,000 steps (65.5M tokens) on 124M modded-nanogpt, GUTENBERGS_MANIFOLD_50257 strictly beats PLATOS_CRAYONS_BPE_50257 on held-out FineWeb-Edu UTF-8 bpb (both pure BF16 AND full 2-part MDL including tokenizer + OSS prior table rent amortized over 1GB)."
+    },
+    "G3_124M_OOD_DEC2026_GENERALIZATION": {
+      "rule": "PASS iff GUTENBERGS_MANIFOLD_50257 (trained on FineWeb-Edu prose) achieves <= PLATOS_CRAYONS_BPE_50257 UTF-8 bpb on unseen post-cutoff Dec 2026 prose (testing whether v2 OOD gap was purely Wikipedia-XML domain shift or an intrinsic limit)."
+    },
+    "G4_CONDITIONAL_T_GT_0_B1_BYTE_SPEED": {
+      "rule": "PASS iff (a) conditional t>0 parallel-after-root leak I(p1; p2 | h, p0) <= 0.01 bpb OR conditional t>0 micro-chain fires ONLY on or tokens, AND (b) real Blackwell B=1 decode ms/UTF-8-byte <= 1.05x PLATOS_CRAYONS_BPE_50257."
+    },
+    "G5_REAL_UINT8_INT4_KV_ROBUSTNESS": {
+      "rule": "PASS iff under real uint8 bit-packed Dense Uniform INT4 KV (d_head=128, 25% BF16), GUTENBERGS_MANIFOLD_50257 keeps <= 0.015 bpb INT4 quant degradation AND strictly beats PLATOS_CRAYONS_BPE_50257 Dense INT4 on held-out FineWeb-Edu bpb."
+    }
+  },
+  "certifies_zero_unknowns": false
+}
