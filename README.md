@@ -2,16 +2,19 @@
 
 SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
-## Plain-English Overview
+## L0
 
-- **Who:** Published by Atlas 3D Support Solutions (`Atlas3DSS`) for ML systems engineers and researchers studying tokenization, lossless text compression, and KV-cache memory efficiency.
-- **What:** A standalone Python 3 reference implementation (`gutenbergs_manifold.py`) of a lossless (`H(Z | X) = 0`, zero gauge collisions) manifold-aware tokenizer, bundled with frozen pre-registrations and live-silicon falsification records (`evidence/`). It separates on-disk open-source linguistic priors (`0` GPU VRAM) from compact GPU representations via `either`/`or`/`nor` routing and a hard Cowan-4 (`<= 4`) partial cap (`p0` canonical root/anchor, `p1` signed boundary/case charge, `p2` 2D morphological spin, `p3` `1/3/5/12` span-scale lens), paired with a conditional `t > 0` micro-loop that fires only after `p0` lands in `or` mode.
-- **Where:** Standalone repository (`Atlas3DSS/gutenbergs-manifold`). The reference tokenizer, unit tests, smoke verifier, and SHA-256 manifest run locally offline on CPU using only the Python 3 standard library. Archived 5.8M and 124M neural training and Triton kernel audits in `evidence/` were executed on a single local `NVIDIA RTX PRO 6000 Blackwell Workstation Edition` GPU.
-- **When:** Reference implementation, pre-registrations, and live-silicon measurements were completed in December 2026 (`2026-12-20`) and sealed under append-only `SHA256SUMS.txt` digests.
-- **Why:** Standard flat BPE tokenizers waste vocabulary slots duplicating case, whitespace, and regular morphological variants of the same root while forcing neural weights to memorize linguistic, phonetic, and structural priors in GPU VRAM. Meanwhile, naive parallel factored heads leak mutual information (`+0.218 bpb`), and branchy per-token GPU KV masks run slower than tiled `Dense Uniform INT4` FlashDecoding. This repository measures where factored manifold tokenization wins on bits-per-byte (`bpb`) and training wall-clock time (`2.0x` speedup to `<= 1.278 bpb` at `124M`) and records where it fails on decode latency, compression ratio, or kernel throughput.
-- **What-Not:** Not a production LLM pretraining suite or a drop-in replacement for `tiktoken` or `sentencepiece`. The shipped Python code covers the standalone tokenizer, corpus fitter, UCD prior helper, and bijection verifier; the archived PyTorch/Triton training logs in `evidence/` are sealed empirical artifacts rather than a runnable GPU trainer. Multiple pre-registered hypotheses failed live-silicon kill gates (`0/4` in `4SWITCH-02`, `2/5` in `NANOGPT-124M-01`, `2/7` strict `PASS` with `K5` split in Stage 2) and remain permanently logged as falsified.
+[Latrous](https://github.com/fantahub/platos-key-unused-vocab-slots) uses spare vocabulary slots as symbols. We asked which distinctions a fixed vocabulary can return to a reader. In this tokenizer a root can share an entry across spellings. The decoder still owes the reader the original bytes.
 
----
+The [four-switch experiment](evidence/pvft_manifold_tokenizer_4switch_02_results.json) missed all four gates. Loss fell on `enwik8` and rose on the held-out prose. The [124M study](evidence/pvft_gutenberg_nanogpt_124m_01_results.json) passed two of five. We welcome a [cross-corpus comparison](https://arxiv.org/abs/2612.12233) that reports both bits and milliseconds per original byte.
+
+## What We Cannot Say
+
+A deterministic encoding gives `H(Z | X) = 0` even if it discards information. Round-trip recovery requires `decode(encode(x)) == x`. We test those separately. The four integer fields are a design choice. These checks cannot establish a universal limit on language or memory.
+
+The later [V4 run](https://github.com/Atlas3DSS/quotient-manifold-bridges/blob/main/evidence/pvft_gutenberg_v4_fused_b1_knee_01_results.json) passed K3 and K4. The 16K arm took less time per token and more per byte (`0.29248` vs `0.27857` ms/B). K1 and K2 failed. The offline tests below cover the reference implementation.
+
+`certifies_zero_unknowns: false`
 
 ## Target System, Data Provenance & How to Reproduce
 
@@ -28,7 +31,7 @@ SPDX-License-Identifier: LicenseRef-MITNC-1.0
 
 ### Data Provenance & Exact Limitations
 
-- **On-Disk Open-Source Linguistic Priors (`504,752` union known words, `0` GPU VRAM, SHA-256 pinned in `evidence/`):**
+- **External linguistic resources used in the studies (`504,752` union known words, `0` GPU VRAM, SHA-256 pinned in `evidence/`):**
   - `PanPhon` (`panphon_ipa_all_csv`, `sha256=bb21483e...`, `5,737` IPA symbols)
   - `PHOIBLE` (cross-linguistic phonological inventories)
   - `WikiPron` (`wikipron_eng_latn_us_broad_tsv`, `sha256=f304b8f0...`, `372,647` words)
@@ -74,14 +77,14 @@ gutenbergs-manifold --run-smoke
 
 ## Technical Reference & Evidence Archive
 
-Every empirical claim below is pinned to frozen `0444` pre-registrations and live `NVIDIA RTX PRO 6000 Blackwell` results bundled in `evidence/`.
+The [evidence](evidence/) includes a K1 to K6 hypothesis summary (`23e1790b`). The public wall-clock result cites a separate preregistration (`5663b691`) that adds K7. This checkout cannot verify that original file.
 
 <details>
 <summary>Architecture Taxonomy & Opt-In Integration Hooks</summary>
 
 ### Architecture Taxonomy
 
-- **`Gutenberg's Manifold` (this repository):** Ground-up manifold-aware tokenization and manifold-aware training framework uniting on-disk open linguistic priors with bounded partial factoring.
+- **`Gutenberg's Manifold` (this repository):** Reference tokenizer, corpus fitter and Unicode helper. The training studies used additional resources.
 - **`Plato's Lenses`:** Subspace manifold filter/lens pyramid (`1 / 3 / 5 / 12` span scales, hard Cowan-4 `<= 4` fractionalization cap, signed partial charge + 2D `SO(2)` morphological/RoPE spin).
 - **`Plato's Crayons`:** Flat-space BPE tokenizer and exact primary-source flat-map anchors (`either` structural subwords and `nor` lossless raw-byte escapes).
 - **`Plato's Voice Box`:** Acoustic and phonetic manifold extension using the same `PanPhon` / `PHOIBLE` articulatory coordinates for speech alignment and synthesis.
@@ -111,17 +114,17 @@ Bundled in [`evidence/PREREG_MANIFOLD_TOKENIZER_4SWITCH_02.json`](evidence/PRERE
 | Combined `enwik8` + OOD Dec 2026 2-part MDL `bpb` | `2.94826` | **`2.91055`** | **`-0.03771 bpb` net win** |
 | Unseen OOD Dec 2026 prose `bpb` (trained on Wikipedia XML only) | **`4.72047`** | `4.83022` | `+0.1098 bpb` OOD gap (motivates FineWeb 124M test) |
 | `BLOCK_T=64` Triton FlashDecoding (`ctx=2048`, `B=1` / `B=16`) | **`0.0371 ms` / `0.0405 ms`** | `0.0578 ms` / `0.0588 ms` (`0.64x`/`0.69x`) | **FALSIFIED:** `Dense INT4` wins at `d_head=64` |
-| End-to-end `B=1` `ms / raw UTF-8 byte` (`3.43` vs `3.23 B/tok`) | **`1.1675 ms/B`** | `1.3565 ms/B` (`1.162x`) | Needs 50K vocab to exceed Flat `B/tok` |
+| End-to-end `B=1` `ms / raw UTF-8 byte` (`3.43` vs `3.23 B/tok`) | **`1.1675 ms/B`** | `1.3565 ms/B` (`1.162x`) | Slower per byte in this run |
 
-**Binary Kill-Gate Verdicts (`v2`):** **`0/4` `PASS` (`SW1` to `SW4` = `FLOP`).**
+**Binary Kill-Gate Verdicts (`v2`):** **`0/4` gates met (`SW1` to `SW4`).**
 
 </details>
 
 <details>
-<summary>2. Popped Nogoods Locked Permanently</summary>
+<summary>2. Failed prediction and decode controls</summary>
 
 1. **Blind parallel partial prediction at `t == 0`:** Predicting `(p0, p1, p2)` simultaneously without conditioning on `p0` leaked **`+0.2180 bpb`** (`v1` measurement). Only condition `(p1, p2)` after `p0` lands (`t > 0`), and fire the micro-loop strictly on `or` tokens.
-2. **Per-token `if (mask)` branches inside GPU decode attention (`0.73x` slower) and `d_head=64` Two-Bucket Triton KV (`0.64x` to `0.69x` slower):** At `d_head=64`, tiled `Dense Uniform INT4` FlashDecoding already runs in `37.1 us` (`ctx=2048`), which is instruction/launch-bound rather than HBM-bound. Keep `Dense Uniform INT4` FlashDecoding as the default KV kernel and harvest Gutenberg's Manifold gains at the tokenizer and training layer.
+2. **Per-token `if (mask)` branches inside GPU decode attention (`0.73x` baseline speed) and `d_head=64` Two-Bucket Triton KV (`0.64x` to `0.69x` baseline speed):** At `d_head=64`, tiled `Dense Uniform INT4` FlashDecoding already runs in `37.1 us` (`ctx=2048`), which is instruction/launch-bound rather than HBM-bound. Keep `Dense Uniform INT4` FlashDecoding as the default KV kernel and harvest Gutenberg's Manifold gains at the tokenizer and training layer.
 
 </details>
 
